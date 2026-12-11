@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.vercel
+*.log
+.env*
+
+# Local-only working files: audit, plan, owner notes, agent notes
+docs/
+content-review.md
+AGENTS.md
+CLAUDE.md

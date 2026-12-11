@@ -1,0 +1,6 @@
+docs
+scripts
+*.md
+.env*
+.vercel
+*.log
