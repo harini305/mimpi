@@ -30,7 +30,7 @@ export default function Coasts() {
     setOpen(key);
     const panels = root.current.querySelector('.coast-panels');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    gsap.to(panels, { '--sp': SPLIT[key], duration: reduce ? 0 : 0.7, ease: 'power3.out', overwrite: true });
+    gsap.to(panels, { '--sp': SPLIT[key], duration: reduce ? 0 : 0.7, ease: 'power3.out', overwrite: 'auto' }); // 'auto': only replaces --sp tweens, never the section reveal
   });
 
   const choose = (key) => {

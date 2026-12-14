@@ -78,8 +78,10 @@ function sectionTimeline(section, cfg) {
   if (text.length) tl.from(text, { opacity: 0, y: 22, duration: 0.7, ease: 'power3.out', stagger: 0.07, clearProps: 'transform,opacity' }, 0.18);
 
   let at = 0.25;
+  const wiped = [];
   (cfg.images || []).forEach(([sel, dir]) => {
     const els = q(sel);
+    wiped.push(...els);
     els.forEach((el, i) => {
       const d = dir === 'alt' ? (i % 2 ? 'down' : 'up') : dir;
       const start = at + i * 0.09;
@@ -96,6 +98,14 @@ function sectionTimeline(section, cfg) {
   if (fade.length) tl.from(fade, { opacity: 0, duration: 0.8, ease: 'power2.out', clearProps: 'opacity' }, 0.9);
 
   if (split) tl.call(() => split.revert()); // give React its text nodes back
+  // Final state guaranteed: if any tween was interrupted (for example by a hover tween on the same
+  // element), nothing may stay clipped, shifted or faded once the section has played.
+  tl.call(() => {
+    gsap.set(wiped, { clearProps: 'clipPath' });
+    wiped.forEach((el) => gsap.set(el.querySelectorAll('img'), { clearProps: 'transform' }));
+    gsap.set([...text, ...rest], { clearProps: 'transform,opacity' });
+    gsap.set(fade, { clearProps: 'opacity' });
+  });
   return tl;
 }
 
